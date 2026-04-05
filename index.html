@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, orientation=landscape">
+    <title>Laser Range Tracker</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/app.css">
+    
+    <!-- OpenCV.js ładowane synchronicznie dla szybszego dostępu, można załadować testowo -->
+    <script async src="https://docs.opencv.org/4.8.0/opencv.js" onload="onOpenCvReady();" type="text/javascript"></script>
+</head>
+<body>
+    <!-- Fullscreen Wideo (ukryte przed okiem usera) -->
+    <video id="video-feed" autoplay playsinline muted></video>
+    
+    <!-- Płótno operacyjne do pokazania detekcji i debugowania -->
+    <canvas id="debug-canvas"></canvas>
+
+    <!-- UI Overlay z kontrolkami -->
+    <div id="ui-layer">
+        <header>
+            <h1>Oczep Trakujący Optycznie</h1>
+            <div id="status-indicator">
+                <span class="dot disconnected" id="ws-dot"></span>
+                <span id="ws-status">Brak połączenia</span>
+            </div>
+            <div id="fps-counter">FPS: <span id="fps-val">0</span></div>
+        </header>
+
+        <div class="panel" id="connection-panel">
+            <h2>Połączenie z Komputerem</h2>
+            <div class="input-group">
+                <label for="server-ip">Adres IP Serwera (z portem ws://)</label>
+                <input type="text" id="server-ip" value="ws://192.168.1.X:8765" placeholder="ws://IP_KOMPUTERA:8765">
+            </div>
+            <button id="btn-connect" class="btn primary">Połącz</button>
+        </div>
+
+        <div class="panel hidden" id="calibration-alert">
+            <h2>Tryb Kalibracji!</h2>
+            <p id="calibration-instruction">Proszę czekać na instrukcje z komputera...</p>
+        </div>
+
+        <div class="panel floating-bottom">
+            <button id="btn-start-camera" class="btn">Uruchom Kamerę</button>
+            <button id="btn-fullscreen" class="btn icon-btn">⛶</button>
+        </div>
+    </div>
+
+    <!-- Skrypty -->
+    <script src="js/camera.js"></script>
+    <script src="js/laser-detector.js"></script>
+    <script src="js/ws-client.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
